@@ -1,0 +1,8 @@
+.env
+__pycache__/
+flask_session/
+instance/
+static/uploads/
+static/temp/
+*.pyc
+*.db
