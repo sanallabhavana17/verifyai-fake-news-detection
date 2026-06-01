@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+
+{% block title %}Login | VerifyAI{% endblock %}
+
+{% block content %}
+
+<section class="min-h-[85vh] flex items-center justify-center">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center w-full">
+
+        <!-- LEFT SIDE -->
+        <div data-aos="fade-right">
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-sm mb-8">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Secure AI Authentication
+            </div>
+
+            <!-- Heading -->
+            <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                Welcome Back to
+                <span class="gradient-text">VerifyAI</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="mt-8 text-lg text-slate-400 leading-relaxed max-w-2xl">
+                Access your AI-powered misinformation detection dashboard,
+                forensic image scanner, neural verification tools, and intelligent research systems.
+            </p>
+
+            <!-- Features -->
+            <div class="mt-12 space-y-6">
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="text-blue-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            Secure Authentication
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Protected login system with encrypted password security.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/10 flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="text-violet-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            AI Verification Access
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Access advanced fake news and image detection systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center">
+                        <i data-lucide="database" class="text-cyan-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            Research Dashboard
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Explore intelligent analytics and AI-generated insights.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div data-aos="fade-left">
+
+            <div class="glass rounded-[32px] p-10 border border-white/10 relative overflow-hidden">
+
+                <!-- Glow -->
+                <div class="absolute -top-20 -right-20 w-60 h-60 bg-indigo-500/20 blur-[120px] rounded-full"></div>
+
+                <div class="relative z-10">
+
+                    <!-- Header -->
+                    <div class="text-center mb-10">
+
+                        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-2xl shadow-indigo-500/30">
+
+                            <i data-lucide="lock-keyhole" class="w-10 h-10 text-white"></i>
+
+                        </div>
+
+                        <h2 class="text-3xl font-bold text-white mt-6">
+                            User Login
+                        </h2>
+
+                        <p class="text-slate-400 mt-3">
+                            Login to continue into VerifyAI dashboard
+                        </p>
+                    </div>
+
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="mb-6 rounded-2xl px-4 py-3 
+                                    {% if category == 'success' %}
+                                        bg-emerald-500/10 border border-emerald-500/20 text-emerald-300
+                                    {% elif category == 'danger' %}
+                                        bg-red-500/10 border border-red-500/20 text-red-300
+                                    {% else %}
+                                        bg-blue-500/10 border border-blue-500/20 text-blue-300
+                                    {% endif %}
+                                ">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+
+                    <!-- Login Form -->
+                    <form method="POST" action="/login" id="loginForm" class="space-y-6">
+
+                        <!-- Email -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Email Address
+                            </label>
+
+                            <div class="relative">
+
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="mail" class="w-5 h-5 text-slate-500"></i>
+                                </div>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    required
+                                    placeholder="Enter your email"
+                                    class="w-full rounded-2xl bg-slate-950/60 border border-white/10 pl-12 pr-4 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Password
+                            </label>
+
+                            <div class="relative">
+
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="lock" class="w-5 h-5 text-slate-500"></i>
+                                </div>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    required
+                                    placeholder="Enter your password"
+                                    class="w-full rounded-2xl bg-slate-950/60 border border-white/10 pl-12 pr-4 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <!-- Remember -->
+                        <div class="flex items-center justify-between text-sm">
+
+                            <label class="flex items-center gap-2 text-slate-400">
+
+                                <input type="checkbox" class="rounded border-white/10 bg-slate-900">
+
+                                Remember Me
+                            </label>
+
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 transition">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+
+                        <!-- Login Button -->
+                        <button
+                            type="submit"
+                            id="submitBtn"
+                            class="w-full btn-primary py-4 rounded-2xl text-lg font-semibold flex justify-center items-center gap-3">
+
+                            <i data-lucide="log-in"></i>
+                            Secure Login
+
+                        </button>
+
+
+                        <!-- Divider -->
+                        <div class="relative py-2">
+
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-white/10"></div>
+                            </div>
+
+                            <div class="relative flex justify-center text-xs uppercase">
+                                <span class="bg-[#0b0f19] px-4 text-slate-500 tracking-wider">
+                                    OR
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <!-- Register -->
+                        <a href="/register"
+                           class="w-full glass rounded-2xl py-4 text-center text-white border border-white/10 hover:border-indigo-400 transition flex justify-center items-center gap-2">
+
+                            <i data-lucide="user-plus"></i>
+
+                            Create New Account
+
+                        </a>
+
+
+                        <!-- Home -->
+                        <a href="/"
+                           class="w-full glass rounded-2xl py-4 text-center text-white border border-white/10 hover:border-cyan-400 transition flex justify-center items-center gap-2">
+
+                            <i data-lucide="house"></i>
+
+                            Back to Home
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Login Script -->
+<script>
+
+document.getElementById('loginForm').addEventListener('submit', function() {
+
+    const btn = document.getElementById('submitBtn');
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+        <svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+        Authenticating...
+    `;
+});
+
+</script>
+
+{% endblock %}

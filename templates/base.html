@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VerifyAI{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Background Grid */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glow Effects */
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(59,130,246,0.25);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(139,92,246,0.25);
+        }
+
+        /* Button Style */
+        .btn-primary {
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+            .light-theme {
+    background: white !important;
+    color: black !important;
+}
+
+.light-theme nav {
+    background: #f1f5f9 !important;
+}
+
+.light-theme footer {
+    background: #f1f5f9 !important;
+}
+
+.light-theme .glass {
+    background: rgba(255,255,255,0.9) !important;
+}
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(59,130,246,0.35);
+        }
+
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99,102,241,0.4);
+            box-shadow: 0 20px 50px rgba(59,130,246,0.12);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#3b82f6, #8b5cf6);
+            border-radius: 20px;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Fade Animation */
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen grid-bg antialiased">
+
+    <!-- Background Effects -->
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[160px] pointer-events-none"></div>
+
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-violet-500/20 rounded-full blur-[160px] pointer-events-none"></div>
+
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+
+    <!-- Navbar -->
+    <nav class="glass sticky top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <button id="theme-toggle">🌙 Dark Mode</button>
+
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-3 hover:scale-105 transition duration-300">
+                <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center glow-blue floating">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-white">
+                        VERIFY<span class="gradient-text">AI</span>
+                    </h1>
+                    <p class="text-[10px] tracking-[3px] text-slate-400 uppercase">
+                        AI Detection Platform
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/dashboard" class="hover:text-white transition">Dashboard</a>
+                <a href="/fake_image" class="hover:text-white transition">Image Scan</a>
+                <a href="#" class="hover:text-white transition">AI Reports</a>
+                <a href="#" class="hover:text-white transition">Analytics</a>
+            </div>
+
+
+            <!-- Right Side -->
+            <div class="flex items-center gap-4">
+
+                <!-- AI Status -->
+                <div class="hidden md:flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    AI Engine Active
+                </div>
+
+                <!-- CTA -->
+                <a href="/dashboard" class="btn-primary glow-purple hidden md:block">
+                    Start Analysis
+                </a>
+
+                <!-- Mobile Menu -->
+                <button class="md:hidden text-white">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 py-12 fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 mt-24 glass">
+        <div class="max-w-7xl mx-auto px-6 py-14">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+
+                <!-- Brand -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">
+                        VERIFY<span class="gradient-text">AI</span>
+                    </h2>
+
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Advanced artificial intelligence platform for fake news detection, misinformation analysis, and deepfake verification.
+                    </p>
+                </div>
+
+
+                <!-- Product -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Platform</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <a href="#" class="block hover:text-white transition">AI Scanner</a>
+                        <a href="#" class="block hover:text-white transition">Image Detection</a>
+                        <a href="#" class="block hover:text-white transition">Analytics</a>
+                        <a href="#" class="block hover:text-white transition">Reports</a>
+                    </div>
+                </div>
+
+
+                <!-- Company -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Company</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <a href="#" class="block hover:text-white transition">About</a>
+                        <a href="#" class="block hover:text-white transition">Contact</a>
+                        <a href="#" class="block hover:text-white transition">Careers</a>
+                        <a href="#" class="block hover:text-white transition">Security</a>
+                    </div>
+                </div>
+
+
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Legal</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <a href="#" class="block hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="block hover:text-white transition">Terms & Conditions</a>
+                        <a href="#" class="block hover:text-white transition">AI Ethics</a>
+                        <a href="#" class="block hover:text-white transition">Cookies</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Bottom -->
+            <div class="border-t border-white/10 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+
+                <p>
+                    © 2026 VerifyAI Platform. All rights reserved.
+                </p>
+
+                <p>
+                    Fighting misinformation using artificial intelligence.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        lucide.createIcons();
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+</html>
+```
+

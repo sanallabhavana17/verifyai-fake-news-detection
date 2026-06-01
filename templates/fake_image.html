@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Fake Image Detection{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #000000 !important;
+    }
+
+    .page-box {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: #111111;
+        border: 1px solid #2a2a2a;
+        border-radius: 25px;
+        padding: 35px;
+        width: 420px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 0 30px rgba(0, 140, 255, 0.25);
+    }
+
+    .upload-img {
+        width: 250px;
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 12px;
+        border: none;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+
+    .result-box {
+        margin-top: 25px;
+        background: #1a1a1a;
+        border-radius: 18px;
+        padding: 20px;
+    }
+
+    .mini-animation {
+        width: 120px;
+        height: 120px;
+        margin: 20px auto;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #2563eb, #9333ea, #06b6d4);
+        animation: spinGlow 3s linear infinite;
+    }
+
+    @keyframes spinGlow {
+        0% {
+            transform: rotate(0deg);
+            box-shadow: 0 0 20px #2563eb;
+        }
+        50% {
+            box-shadow: 0 0 40px #9333ea;
+        }
+        100% {
+            transform: rotate(360deg);
+            box-shadow: 0 0 20px #06b6d4;
+        }
+    }
+</style>
+
+<div class="page-box">
+
+    <div class="card">
+
+        <h1>Fake Image Detection</h1>
+
+        <div class="mini-animation"></div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="image" required>
+
+            <br>
+
+            <button type="submit" class="btn">
+                Analyze Image
+            </button>
+
+        </form>
+
+        {% if image %}
+            <h3>Uploaded Image</h3>
+            <img src="{{ image }}" class="upload-img">
+        {% endif %}
+
+        {% if result %}
+            <div class="result-box">
+
+                <h2>{{ result.result }}</h2>
+
+                <p>
+                    <b>Brief Description:</b><br>
+                    {{ result.description }}
+                </p>
+
+            </div>
+        {% endif %}
+
+        <br>
+
+        <a href="/dashboard" class="btn">Dashboard</a>
+        <a href="/logout" class="btn">Logout</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

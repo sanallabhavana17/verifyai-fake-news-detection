@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-6 py-10">
+
+    <div class="bg-white shadow-lg rounded-3xl p-8 text-black">
+
+        <h1 class="text-4xl font-bold text-center mb-4 text-black">
+            Fake News Detection Dashboard
+        </h1>
+
+        <p class="text-center text-gray-700 mb-8">
+            Enter a news topic or headline and verify whether it is TRUE or FALSE.
+        </p>
+
+        <form method="POST">
+
+            <div class="mb-6">
+
+                <label class="block font-semibold mb-2 text-black">
+                    Enter Topic
+                </label>
+
+                <input
+                    type="text"
+                    name="topic"
+                    placeholder="Example: Artificial Intelligence"
+                    required
+                    class="w-full border rounded-xl px-4 py-3 text-black bg-white"
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700"
+            >
+                Analyze News
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if analysis %}
+
+    <div class="bg-white shadow-lg rounded-3xl p-8 mt-10 text-black">
+
+        <h2 class="text-3xl font-bold mb-6 text-black">
+            Verification Result
+        </h2>
+
+        <div class="border rounded-2xl p-6 bg-gray-100 text-black">
+
+            <h3 class="text-4xl font-bold mb-4 text-black">
+                {{ analysis.result }}
+            </h3>
+
+            <p class="text-lg text-black">
+                <strong>Brief Description:</strong>
+                {{ analysis.description }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    {% if content %}
+
+    <div class="bg-white shadow-lg rounded-3xl p-8 mt-10 text-black">
+
+        <h2 class="text-3xl font-bold mb-6 text-black">
+            News Content
+        </h2>
+
+        <p class="text-black" style="white-space: pre-line;">
+            {{ content }}
+        </p>
+
+        <form action="/summarize" method="POST" class="mt-6">
+
+            <input
+                type="hidden"
+                name="topic"
+                value="{{ topic }}"
+            >
+
+            <button
+                type="submit"
+                class="bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700"
+            >
+                Generate Summary
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

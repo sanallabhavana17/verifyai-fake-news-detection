@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block title %}VerifyAI Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="space-y-16">
+
+    <!-- HERO SECTION -->
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- LEFT -->
+        <div>
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-sm mb-8">
+
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+
+                AI Misinformation Detection Platform
+
+            </div>
+
+
+            <!-- Heading -->
+            <h1 class="text-6xl font-extrabold leading-tight text-white">
+
+                Detect Fake News &
+                <span class="gradient-text">
+                    Manipulated Media
+                </span>
+
+            </h1>
+
+
+            <!-- Description -->
+            <p class="mt-8 text-lg text-slate-400 leading-relaxed max-w-2xl">
+
+                VerifyAI uses advanced artificial intelligence models to analyze
+                articles, headlines, and digital images for misinformation,
+                credibility risks, and manipulation indicators.
+
+            </p>
+
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-5 mt-10">
+
+                <a href="/dashboard"
+                   class="btn-primary px-8 py-4 rounded-2xl text-white font-semibold flex items-center gap-3">
+
+                    <i data-lucide="newspaper"></i>
+
+                    Analyze News
+
+                </a>
+
+
+                <a href="/fake_image"
+                   class="glass px-8 py-4 rounded-2xl border border-white/10 text-white hover:border-cyan-400 transition flex items-center gap-3">
+
+                    <i data-lucide="image"></i>
+
+                    Analyze Images
+
+                </a>
+
+            </div>
+
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-5 mt-14">
+
+                <!-- Card -->
+                <div class="glass rounded-3xl p-5 border border-white/10">
+
+                    <h2 class="text-3xl font-bold text-white">
+                        98%
+                    </h2>
+
+                    <p class="text-slate-400 text-sm mt-2">
+                        Detection Accuracy
+                    </p>
+
+                </div>
+
+
+                <!-- Card -->
+                <div class="glass rounded-3xl p-5 border border-white/10">
+
+                    <h2 class="text-3xl font-bold text-white">
+                        25K+
+                    </h2>
+
+                    <p class="text-slate-400 text-sm mt-2">
+                        Articles Scanned
+                    </p>
+
+                </div>
+
+
+                <!-- Card -->
+                <div class="glass rounded-3xl p-5 border border-white/10">
+
+                    <h2 class="text-3xl font-bold text-white">
+                        AI
+                    </h2>
+
+                    <p class="text-slate-400 text-sm mt-2">
+                        Neural Intelligence
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+        <div>
+
+            <div class="glass rounded-[32px] p-10 border border-white/10 relative overflow-hidden">
+
+                <!-- Glow -->
+                <div class="absolute -top-20 -right-20 w-60 h-60 bg-indigo-500/20 blur-[120px] rounded-full"></div>
+
+                <div class="relative z-10">
+
+                    <!-- Top -->
+                    <div class="flex items-center justify-between mb-10">
+
+                        <div>
+
+                            <h2 class="text-2xl font-bold text-white">
+                                AI Security Center
+                            </h2>
+
+                            <p class="text-slate-400 mt-2">
+                                Real-time verification tools
+                            </p>
+
+                        </div>
+
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 flex items-center justify-center">
+
+                            <i data-lucide="shield-check" class="text-indigo-400 w-8 h-8"></i>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Feature Cards -->
+                    <div class="space-y-5">
+
+                        <!-- Card -->
+                        <div class="rounded-3xl bg-slate-950/50 border border-white/5 p-6 hover:border-indigo-500/20 transition">
+
+                            <div class="flex items-center gap-5">
+
+                                <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center">
+
+                                    <i data-lucide="brain-circuit" class="text-cyan-400"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-white font-semibold text-lg">
+                                        AI Fake News Detection
+                                    </h3>
+
+                                    <p class="text-slate-400 text-sm mt-1">
+                                        Analyze news credibility using neural intelligence models.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Card -->
+                        <div class="rounded-3xl bg-slate-950/50 border border-white/5 p-6 hover:border-violet-500/20 transition">
+
+                            <div class="flex items-center gap-5">
+
+                                <div class="w-14 h-14 rounded-2xl bg-violet-500/10 flex items-center justify-center">
+
+                                    <i data-lucide="scan-face" class="text-violet-400"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-white font-semibold text-lg">
+                                        Image Forensics
+                                    </h3>
+
+                                    <p class="text-slate-400 text-sm mt-1">
+                                        Detect manipulated and tampered images instantly.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Card -->
+                        <div class="rounded-3xl bg-slate-950/50 border border-white/5 p-6 hover:border-emerald-500/20 transition">
+
+                            <div class="flex items-center gap-5">
+
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+
+                                    <i data-lucide="bar-chart-3" class="text-emerald-400"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-white font-semibold text-lg">
+                                        Credibility Analytics
+                                    </h3>
+
+                                    <p class="text-slate-400 text-sm mt-1">
+                                        Generate AI-powered trust and risk reports.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Bottom Buttons -->
+                    <div class="grid grid-cols-2 gap-5 mt-10">
+
+                        <a href="/dashboard"
+                           class="btn-primary rounded-2xl py-4 text-center text-white font-semibold flex items-center justify-center gap-3">
+
+                            <i data-lucide="search"></i>
+
+                            Start Analysis
+
+                        </a>
+
+
+                        <a href="/logout"
+                           class="glass rounded-2xl py-4 text-center text-red-400 border border-white/10 hover:border-red-500 transition flex items-center justify-center gap-3">
+
+                            <i data-lucide="log-out"></i>
+
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FEATURES SECTION -->
+    <div>
+
+        <div class="text-center mb-14">
+
+            <h2 class="text-4xl font-bold text-white">
+                Why Choose VerifyAI?
+            </h2>
+
+            <p class="text-slate-400 mt-4 text-lg">
+                Enterprise-grade AI verification technology
+            </p>
+
+        </div>
+
+
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Feature -->
+            <div class="glass rounded-[32px] p-8 border border-white/10">
+
+                <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-6">
+
+                    <i data-lucide="cpu" class="text-indigo-400"></i>
+
+                </div>
+
+                <h3 class="text-2xl font-bold text-white">
+                    Neural Intelligence
+                </h3>
+
+                <p class="text-slate-400 mt-4 leading-relaxed">
+                    Advanced AI algorithms trained to identify misinformation
+                    and suspicious media patterns.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature -->
+            <div class="glass rounded-[32px] p-8 border border-white/10">
+
+                <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6">
+
+                    <i data-lucide="shield" class="text-cyan-400"></i>
+
+                </div>
+
+                <h3 class="text-2xl font-bold text-white">
+                    Secure Verification
+                </h3>
+
+                <p class="text-slate-400 mt-4 leading-relaxed">
+                    Multi-layer AI validation system designed for secure
+                    misinformation detection workflows.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature -->
+            <div class="glass rounded-[32px] p-8 border border-white/10">
+
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6">
+
+                    <i data-lucide="zap" class="text-emerald-400"></i>
+
+                </div>
+
+                <h3 class="text-2xl font-bold text-white">
+                    Real-Time Analysis
+                </h3>
+
+                <p class="text-slate-400 mt-4 leading-relaxed">
+                    Get instant credibility reports and AI-generated
+                    authenticity insights in seconds.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+import google.generativeai as genai
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    raw_text = request.form['news_text']
+
+    # 1. Run your standard native .h5 local model inference
+    keras_prediction = my_h5_model_predict(raw_text) # Returns "Fake" or "Real"
+
+    ai_explanation = ""
+    if keras_prediction == "Fake":
+        # 2. Augment output using generative evaluation if suspicious
+        genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+        llm = genai.GenerativeModel('gemini-1.5-flash')
+
+        prompt = f"Analyze the following text for logical fallacies, clickbait bias, or factual inconsistencies. Provide a structured, professional, 3-bullet point breakdown explaining potential red flags: '{raw_text[:1000]}'"
+        response = llm.generate_content(prompt)
+        ai_explanation = response.text

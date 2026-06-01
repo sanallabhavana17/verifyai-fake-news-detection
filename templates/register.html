@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block title %}Register | VerifyAI{% endblock %}
+
+{% block content %}
+
+<section class="min-h-[90vh] flex items-center justify-center">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center w-full">
+
+        <!-- LEFT SIDE -->
+        <div data-aos="fade-right">
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-sm mb-8">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                AI Verification Platform
+            </div>
+
+            <!-- Heading -->
+            <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                Create Your
+                <span class="gradient-text">VerifyAI</span>
+                Account
+            </h1>
+
+            <!-- Description -->
+            <p class="mt-8 text-lg text-slate-400 leading-relaxed max-w-2xl">
+                Join the next-generation AI platform for fake news detection,
+                image forensics, misinformation analysis, and intelligent content verification.
+            </p>
+
+            <!-- Features -->
+            <div class="mt-12 space-y-6">
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="text-blue-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            Secure Registration
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Protected user authentication with encrypted credentials.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/10 flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="text-violet-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            AI Intelligence Platform
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Access neural fake news and deepfake detection systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature -->
+                <div class="flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="text-cyan-400"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-semibold text-lg">
+                            Smart AI Reports
+                        </h3>
+
+                        <p class="text-slate-400 text-sm">
+                            Generate intelligent analysis reports and credibility insights.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div data-aos="fade-left">
+
+            <div class="glass rounded-[32px] p-10 border border-white/10 relative overflow-hidden">
+
+                <!-- Glow -->
+                <div class="absolute -top-20 -right-20 w-60 h-60 bg-violet-500/20 blur-[120px] rounded-full"></div>
+
+                <div class="relative z-10">
+
+                    <!-- Header -->
+                    <div class="text-center mb-10">
+
+                        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-2xl shadow-indigo-500/30">
+
+                            <i data-lucide="user-plus" class="w-10 h-10 text-white"></i>
+
+                        </div>
+
+                        <h2 class="text-3xl font-bold text-white mt-6">
+                            User Registration
+                        </h2>
+
+                        <p class="text-slate-400 mt-3">
+                            Create your secure VerifyAI account
+                        </p>
+                    </div>
+
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="mb-6 rounded-2xl px-4 py-3 
+                                    {% if category == 'success' %}
+                                        bg-emerald-500/10 border border-emerald-500/20 text-emerald-300
+                                    {% elif category == 'danger' %}
+                                        bg-red-500/10 border border-red-500/20 text-red-300
+                                    {% else %}
+                                        bg-blue-500/10 border border-blue-500/20 text-blue-300
+                                    {% endif %}
+                                ">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+
+                    <!-- Form -->
+                    <form method="POST" action="/register" id="registerForm" class="space-y-5">
+
+                        <!-- Name -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                required
+                                placeholder="Enter your full name"
+                                class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                            >
+                        </div>
+
+
+                        <!-- Email -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                required
+                                placeholder="Enter your email"
+                                class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                            >
+                        </div>
+
+
+                        <!-- Phone -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="text"
+                                name="phone"
+                                required
+                                placeholder="Enter your phone number"
+                                class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                            >
+                        </div>
+
+
+                        <!-- Password -->
+                        <div>
+
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                required
+                                placeholder="Create a strong password"
+                                class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                            >
+                            
+                            <!-- Confirm Password -->
+<div>
+
+    <label class="block text-sm font-semibold text-slate-300 mb-3">
+        Confirm Password
+    </label>
+
+    <input
+        type="password"
+        name="confirm_password"
+        required
+        placeholder="Confirm your password"
+        class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+    >
+
+</div> 
+                            <!-- Password Strength -->
+                            <div class="mt-3">
+
+                                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+
+                                    <div id="passwordStrength"
+                                         class="h-full w-0 bg-gradient-to-r from-red-500 to-emerald-500 transition-all duration-300">
+                                    </div>
+
+                                </div>
+
+                                <p id="strengthText"
+                                   class="text-xs text-slate-500 mt-2">
+                                    Password strength
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- City & District -->
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <div>
+
+                                <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                    City
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="city"
+                                    required
+                                    placeholder="Your city"
+                                    class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                >
+                            </div>
+
+
+                            <div>
+
+                                <label class="block text-sm font-semibold text-slate-300 mb-3">
+                                    District
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="district"
+                                    required
+                                    placeholder="Your district"
+                                    class="w-full rounded-2xl bg-slate-950/60 border border-white/10 px-5 py-4 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <!-- Register Button -->
+                        <button
+                            type="submit"
+                            id="submitBtn"
+                            class="w-full btn-primary py-4 rounded-2xl text-lg font-semibold flex justify-center items-center gap-3">
+
+                            <i data-lucide="send"></i>
+                            Send OTP Verification
+
+                        </button>
+
+
+                        <!-- Divider -->
+                        <div class="relative py-2">
+
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-white/10"></div>
+                            </div>
+
+                            <div class="relative flex justify-center text-xs uppercase">
+                                <span class="bg-[#0b0f19] px-4 text-slate-500 tracking-wider">
+                                    OR
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <!-- Login -->
+                        <a href="/login"
+                           class="w-full glass rounded-2xl py-4 text-center text-white border border-white/10 hover:border-indigo-400 transition flex justify-center items-center gap-2">
+
+                            <i data-lucide="log-in"></i>
+
+                            Already Have an Account?
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Scripts -->
+<script>
+
+const password = document.getElementById('password');
+const strength = document.getElementById('passwordStrength');
+const strengthText = document.getElementById('strengthText');
+
+password.addEventListener('input', () => {
+
+    const value = password.value;
+
+    let score = 0;
+
+    if(value.length >= 6) score++;
+    if(value.match(/[A-Z]/)) score++;
+    if(value.match(/[0-9]/)) score++;
+    if(value.match(/[^A-Za-z0-9]/)) score++;
+
+    let width = "0%";
+    let text = "Weak Password";
+
+    if(score === 1){
+        width = "25%";
+    }
+    else if(score === 2){
+        width = "50%";
+        text = "Medium Password";
+    }
+    else if(score === 3){
+        width = "75%";
+        text = "Strong Password";
+    }
+    else if(score === 4){
+        width = "100%";
+        text = "Very Strong Password";
+    }
+
+    strength.style.width = width;
+    strengthText.innerText = text;
+});
+
+
+document.getElementById('registerForm').addEventListener('submit', function() {
+
+    const btn = document.getElementById('submitBtn');
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+        <svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+        Sending OTP...
+    `;
+});
+
+</script>
+
+{% endblock %}
