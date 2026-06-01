@@ -19,7 +19,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
 import wikipedia
-from keras.models import load_model
+load_model = None
 
 from PIL import Image, ImageChops, ImageEnhance
 import numpy as np
